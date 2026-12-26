@@ -1,8 +1,6 @@
 import os
 from dotenv import load_dotenv
 from openai import OpenAI
-from langchain_openai import ChatOpenAI
-from langchain_core.prompts import PromptTemplate
 from langchain_core.prompts.few_shot import FewShotPromptTemplate
 # from pathlib import Path
 
@@ -54,7 +52,7 @@ def example_direct_api():
 # 3. Call the model through LangChain
 # ---------------------------------------------------------------------
 
-# LangChain can use the same AvalAI endpoint through ChatOpenAI.
+from langchain_openai import ChatOpenAI
 
 llm = ChatOpenAI(
     api_key=API_KEY, # type: ignore
@@ -117,9 +115,7 @@ from 117 AD.
 
 
 def example_dynamic_prompt():
-    print("\n" + "=" * 70)
-    print("EXAMPLE 3 - Building a prompt with a Python function")
-    print("=" * 70)
+    print(">>>>> EXAMPLE 3 - Building a prompt with a Python function")
 
     input_prompt = generate_text_summary_prompt(
         text=segovia_aqueduct_text,
@@ -134,18 +130,16 @@ def example_dynamic_prompt():
 # ---------------------------------------------------------------------
 # 5. Use LangChain PromptTemplate
 # ---------------------------------------------------------------------
+from langchain_core.prompts import PromptTemplate
 
 def example_prompt_template():
-    print("\n" + "=" * 70)
-    print("EXAMPLE 4 - LangChain PromptTemplate")
-    print("=" * 70)
+    print(">>>>> EXAMPLE 4 - LangChain PromptTemplate")
 
     prompt_template = PromptTemplate.from_template(
-        """You are an experienced copywriter.
-Write a summary of approximately {num_words} words of the following
-text, using a {tone} tone:
-
-{text}"""
+        """ You are an experienced copywriter.
+            Write a summary of approximately {num_words} words of the following
+            text, using a {tone} tone:{text}
+        """
     )
 
     prompt = prompt_template.format(
@@ -255,9 +249,9 @@ if __name__ == "__main__":
     
     print(f"Connected configuration: AvalAI | Model: {MODEL}")
 
-    example_direct_api()
-    example_langchain_invoke()
+    # example_direct_api()
+    # example_langchain_invoke()
     # example_dynamic_prompt()
-    # example_prompt_template()
+    example_prompt_template()
     # example_classification()
     # example_few_shot_prompt()
