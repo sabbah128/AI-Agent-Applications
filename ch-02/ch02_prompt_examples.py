@@ -32,6 +32,7 @@ client = OpenAI(
 # ---------------------------------------------------------------------
 
 def example_direct_api():
+    print(">>>>> EXAMPLE 1 - Avalai API")
 
     prompt_input = """
         Write a concise message to remind users to be vigilant
@@ -62,9 +63,7 @@ llm = ChatOpenAI(
 )
 
 def example_langchain_invoke():
-    print("\n" + "=" * 70)
-    print("EXAMPLE 2 - LangChain invoke")
-    print("=" * 70)
+    print(">>>>> EXAMPLE 2 - LangChain invoke")
 
     prompt_input = (
         "Write a concise message to remind users to be vigilant "
@@ -257,7 +256,7 @@ if __name__ == "__main__":
     print(f"Connected configuration: AvalAI | Model: {MODEL}")
 
     example_direct_api()
-    # example_langchain_invoke()
+    example_langchain_invoke()
     # example_dynamic_prompt()
     # example_prompt_template()
     # example_classification()
