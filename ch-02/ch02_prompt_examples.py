@@ -2,13 +2,13 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 from langchain_core.prompts.few_shot import FewShotPromptTemplate
-# from pathlib import Path
+from pathlib import Path
 
 
-# BASE_DIR = Path(__file__).resolve().parent.parent
-# load_dotenv(BASE_DIR / ".env")
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
-load_dotenv()
+# load_dotenv()
 
 API_KEY = os.getenv("AVALAI_API_KEY", "")
 MODEL = os.getenv("AVALAI_MODEL", "")
@@ -249,9 +249,9 @@ if __name__ == "__main__":
     
     print(f"Connected configuration: AvalAI | Model: {MODEL}")
 
-    # example_direct_api()
+    example_direct_api()
     # example_langchain_invoke()
     # example_dynamic_prompt()
-    example_prompt_template()
+    # example_prompt_template()
     # example_classification()
     # example_few_shot_prompt()
